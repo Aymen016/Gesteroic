@@ -1,5 +1,7 @@
 # 🤟 GESTEROIC – Empowering the Deaf Community through Sign Language Learning
 
+[![CI](https://github.com/Aymen016/Gesteroic/actions/workflows/ci.yml/badge.svg)](https://github.com/Aymen016/Gesteroic/actions/workflows/ci.yml)
+
 **GESTEROIC** is an online learning platform designed to help the **deaf community** in Pakistan (and globally) to **learn Pakistan Sign Language (PSL)** through video lectures, interactive quizzes, and progress tracking. It also features **SignHub**, a crowdsourcing portal for gesture uploads, enabling community contribution and collaboration.
 
 ## 🌐 Live Preview
@@ -191,6 +193,12 @@ Load the variables before running (for example `export $(grep -v '^#' .env | xar
 python main.py
 ```
 Then open http://localhost:5000 in your browser.
+
+### Or run with Docker
+```bash
+docker build -t gesteroic .
+docker run --env-file .env -p 5000:5000 gesteroic
+```
 
 ---
 ## 🧠 Future Enhancements
