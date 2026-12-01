@@ -1,0 +1,32 @@
+# Local run: the Flask app plus a MongoDB it can talk to, no Atlas account needed.
+#
+#   cp .env.example .env     # set SECRET_KEY (python generate.py prints one)
+#   docker compose up --build
+#   open http://localhost:5000
+#
+# MONGO_URI is set here to the bundled database. To use Atlas instead, remove
+# the mongo service and the depends_on block, and set MONGO_URI in .env.
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/
+    depends_on:
+      - mongo
+    volumes:
+      - uploads:/app/static/uploads
+      - certificates:/app/certificates
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
+  uploads:
+  certificates:
