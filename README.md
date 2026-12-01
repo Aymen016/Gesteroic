@@ -200,6 +200,13 @@ docker build -t gesteroic .
 docker run --env-file .env -p 5000:5000 gesteroic
 ```
 
+### Or run everything with Docker Compose (app plus local MongoDB)
+```bash
+cp .env.example .env   # set SECRET_KEY
+docker compose up --build
+```
+Compose starts a MongoDB container and points the app at it, so no Atlas account is needed. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/adr/](docs/adr/) for design notes.
+
 ---
 ## 🧠 Future Enhancements
 
